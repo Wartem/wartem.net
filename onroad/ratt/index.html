@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="sv"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Erik on the Road</title>
+<meta name="theme-color" content="#122924"><link rel="icon" href="/onroad/icon.svg">  <script type="module" crossorigin src="/onroad/assets/index-DOvDlz5H.js"></script>
+  <link rel="stylesheet" crossorigin href="/onroad/assets/index-BYZ1T6lT.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z M16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z M17 10l5 5m0-5-5 5"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="road" viewBox="0 0 24 24"><path d="m3 20 5-16m13 16L16 4M12 5v2m0 4v2m0 4v3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</defs></svg>
+<canvas id="view" aria-label="Kör i det svenska landskapet"></canvas>
+<div id="hud">
+ <div class="glass" id="fps" hidden></div>
+ <div class="brand"><img src="/onroad/icon.svg" width="46" height="46" alt=""><div>ERIK<small>ON THE ROAD</small></div></div>
+ <div class="tools glass">
+  <button class="touchOnly" data-action="pause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></svg></button>
+  <button data-action="reset" title="Till närmaste väg (F)" aria-label="Till väg"><svg><use href="#road"/></svg></button>
+  <button data-action="camera" title="Byt kamera (C)" aria-label="Byt kamera"><svg><use href="#camera"/></svg></button>
+  <button data-action="sound" title="Ljud (M)" aria-label="Ljud"><svg><use id="soundIcon" href="#speaker"/></svg></button>
+  <button data-action="settings" title="Inställningar (Esc)" aria-label="Inställningar"><svg><use href="#tune"/></svg></button>
+ </div>
+ <div class="dial glass">
+  <svg viewBox="0 0 160 160" aria-hidden="true">
+   <path id="arc" d="M30 130 A70.71 70.71 0 1 1 130 130" pathLength="100"/>
+   <use href="#arc" id="fill" stroke-dasharray="0 100"/>
+  </svg>
+  <div id="gear">D</div><strong id="speed">0</strong><small>km/h</small>
+  <div id="mode">MOTOR 1</div>
+ </div>
+ <div id="location" class="glass"><span id="needle">▲</span><span id="bearing">N</span><i></i><span id="region">Björksjön</span></div>
+ <div id="touchDrive" class="touchOnly">
+  <div class="leftHand">
+   <div class="glass motors">
+    <button data-action="down" aria-label="Svagare motor">−</button>
+    <span>Motor <b id="touchMotor">1</b></span>
+    <button data-action="up" aria-label="Starkare motor">+</button>
+   </div>
+   <button class="glass" data-hold="steer" aria-label="Styr genom att dra åt vänster eller höger">
+    <svg viewBox="0 0 20 24"><path d="m14 4-8 8 8 8"/></svg>
+    <span id="thumb"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M3 15h26M16 16v13M8 15l8 6 8-6"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></span>
+    <svg viewBox="0 0 20 24"><path d="m6 4 8 8-8 8"/></svg>
+   </button>
+  </div>
+  <div class="rightHand">
+   <div class="extras">
+    <button class="glass" data-hold="horn" aria-label="Tuta"><svg viewBox="0 0 24 24"><path d="M3 10h5l7-5v14l-7-5H3zM6 14l1 5h3l-1-4m9-6 2-2m-2 5h3m-3 3 2 2"/></svg></button>
+    <button class="glass" id="direction" data-action="reverse" aria-label="Backa vid stopp" aria-pressed="false"><span>D</span><span>R</span></button>
+   </div>
+   <div class="pedals">
+    <button class="glass" data-hold="brake"><svg viewBox="0 0 32 28"><circle cx="16" cy="14" r="9"/><path d="M6 5q-7 9 0 18M26 5q7 9 0 18M16 10v5m0 3v.2"/></svg>Broms</button>
+    <button class="glass" data-hold="gas"><svg viewBox="0 0 32 28"><path d="m7 21 9-8 9 8M7 12l9-8 9 8"/></svg>Gas</button>
+   </div>
+  </div>
+ </div>
+ <button id="paused" class="glass" hidden data-action="pause">Fortsätt köra <kbd>P</kbd></button>
+ <div id="note" role="status" hidden></div>
+</div>
+<section id="loading"><img src="/onroad/icon.svg" width="80" alt=""><h1>Erik on the Road</h1><p id="status">Förbereder landskapet…</p></section>
+<dialog id="menu">
+ <header><h2>Inställningar</h2><button data-action="settings" id="resume">Kör vidare →</button></header>
+ <nav><button data-page="driving">Körning</button><button data-page="wheel">Ratt &amp; pedaler</button><button data-page="video">Bild &amp; ljud</button></nav>
+ <div id="driving" class="page">
+  <h3>Motor</h3><div id="profiles"></div><p>Välj med 1–6, Q och E eller med växelspaken. Varje motor växlar automatiskt.</p>
+  <label>Pekstyrning<select id="touchMode"><option value="auto">Automatisk</option><option value="on">På</option><option value="off">Av</option></select></label>
+  <p id="touchHelp">Dra ratten åt sidan. Håll Gas och dra uppåt för mer gas eller nedåt för mindre. Håll Broms för att stanna. Tryck på D/R när bilen står still för att byta riktning.</p>
+  <div id="driveOptions"></div>
+  <p>Högre styrutslag ger snävare svängar. 100 % är ursprungsläget.</p>
+  <p id="brakeHelp">Stanna, släpp bromsen och tryck igen för att backa. Släpp för att stanna. Mellanslag bromsar alltid.</p>
+  <h3>Tangentbord</h3>
+  <div class="keys">
+  <span>Gas och broms</span><b>W S &nbsp; ↑ ↓</b><span>Styr</span><b>A D &nbsp; ← →</b>
+  <span>Broms</span><b>Mellanslag</b><span>Backa / framåt vid stopp</span><b>R</b>
+  <span>Till närmaste väg</span><b>F</b><span>Kamera</span><b>C</b>
+  <span>Centrera kameran</span><b>V</b><span>Nästa eget bildförval</span><b>B</b><span>Tuta</span><b>H</b>
+  <span>Ljud</span><b>M</b><span>Paus</span><b>P</b><span>Inställningar</span><b>Esc</b>
+  </div>
+  <button id="home">Till startplatsen vid sjön</button>
+ </div>
+ <div id="wheel" class="page" hidden>
+  <div id="diagnostic"></div><div id="devices"></div>
+  <div id="setup" hidden>
+   <div id="raw"></div>
+   <div id="wizard"></div>
+   <div id="bindings"></div>
+  </div>
+  <div id="wheelOptions"></div>
+ </div>
+ <div id="video" class="page" hidden>
+  <h3>Grafik</h3>
+  <label>Grafikstil<select id="styleChoice"><option value="modern">Modern</option><option value="legacy">Legacy · Original</option></select></label>
+  <p id="changing" role="status" hidden>Byter grafikstil…</p>
+  <label id="quickRow" hidden>Bildförval<select id="quickLook"></select></label>
+  <button id="adjust">Justera bilden <span>Ljusstyrka, kontrast, färg och skärpa</span></button>
+  <label>Grafikprofil<select id="quality"></select></label>
+  <div id="basicPicture"></div><p id="actualSize"></p>
+  <label>Prestandaläge<select id="renderMode">
+   <option value="auto">Automatiskt</option><option value="light">Lätt</option><option value="full">Följ grafikprofil</option>
+  </select></label>
+  <p id="gpuInfo"></p><p id="gpuAdvice" hidden>Webbläsaren använder mjukvarugrafik. Kontrollera grafikacceleration och starta om hela webbläsaren.</p>
+  <details><summary>Avancerad grafik</summary><div id="advancedPicture"></div></details>
+  <details><summary>Kamera och instrument</summary>
+  <p>Dra i spelbilden med ett finger eller vänster musknapp. Dubbeltryck eller tryck V för att centrera kameran.</p>
+  <div id="cameraOptions"></div>
+  <label>Automatisk centrering<select id="cameraReturn"><option value="moving">Vid körning</option><option value="never">Aldrig</option></select></label>
+  <p>När bilen står stilla behåller kameran alltid din vinkel. Vid körning kan den återgå mjukt när du släpper.</p>
+  <button data-action="center">Centrera kameran</button>
+  <div id="uiControls"></div>
+  <div id="displayOptions"></div></details>
+  <h3>Ljud</h3><div id="audioOptions"></div>
+  <p id="engineState"></p>
+ </div>
+ <section id="pictureEditor" aria-label="Bildjustering">
+  <header><div><h2>Bildjustering</h2><small id="pictureStyle"></small></div><button id="comparePicture" aria-pressed="false">Visa före</button><button id="pictureDone">Klar</button></header>
+  <div class="pictureBody">
+   <label>Förval<select id="looks"></select></label>
+   <details id="myPictures">
+    <summary>Spara eget förval</summary>
+    <form id="savePicture">
+     <label for="presetName">Namn på förvalet</label>
+     <input id="presetName" maxlength="40" type="text" autocomplete="off" placeholder="Till exempel Kvällsljus">
+     <div class="imageActions"><button type="submit">Spara</button><button type="button" id="removePicture">Ta bort</button></div>
+     <p id="presetMessage" role="status"></p>
+     <p>Förvalen sparas i den här webbläsaren. Tryck B när du kör för att växla mellan dem.</p>
+    </form>
+   </details>
+   <div class="imageActions"><button id="resetPicture">Nollställ</button><button id="undoPicture">Ångra</button></div>
+   <div id="sliders"></div>
+   <p>Tryck på ett värde för att nollställa det. Ångra återgår till bilden du började med.</p>
+  </div>
+ </section>
+</dialog>
+</body></html>

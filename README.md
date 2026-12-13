@@ -26,3 +26,15 @@ In future iterations, I plan to use AI-assisted refactoring more extensively to 
 ---
 
 *Last updated: December, 2025*
+
+## Erik on the Road
+
+The public, static web build is in `onroad/`. It is built from the project on `192.168.68.201` when you choose to update it; the Unity project is unrelated.
+
+After updating the game project on that machine, run this from the repository root in PowerShell:
+
+```powershell
+.\scripts\update-onroad.ps1
+```
+
+The script builds a separate `/onroad/` version, copies only its web files into this repository, and adapts the game's auxiliary pages for GitHub Pages. It does not publish by itself. Review the changes, then commit and push them to GitHub using the site's normal publishing flow.

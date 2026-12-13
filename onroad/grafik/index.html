@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vid Björksjön · Erik on the Road</title>
+<link rel="icon" href="/onroad/icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b1c;color:#f5f4ed;font:16px/1.5 system-ui,sans-serif}
+main{width:min(94%,1500px);margin:0 auto 4rem}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:1.25rem 0;border-bottom:1px solid #ffffff25}header span{font-size:.77rem;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+a,button{display:inline-block;font:inherit;font-weight:650;text-decoration:none;padding:.55rem 1rem;border-radius:2rem;color:inherit;cursor:pointer;background:transparent;border:1px solid #69817c}
+a{background:#ffcf80;color:#142722;border:0}button[aria-pressed=true]{color:#102624;background:#cbe2d7;border-color:#cbe2d7}
+a:hover,button:hover{filter:brightness(1.12)}h1{font-size:clamp(1.9rem,4vw,3rem);margin:.65em 0 .16em;letter-spacing:-.04em}p{margin:0;color:#bdcdc9}
+nav{margin:1rem 0 .85rem}nav div{display:flex;gap:.45rem}
+#scene{--split:42%;isolation:isolate;position:relative;max-width:100%;margin:auto;border-radius:14px;overflow:hidden;background:#223834;aspect-ratio:16/9;width:min(100%,112vh)}
+#scene.wide{aspect-ratio:32/9;width:100%}img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+b{position:absolute;top:10px;padding:.2em .7em;border-radius:8px;font-size:.81rem;background:#102123cf}
+b:first-of-type{left:10px}b:last-of-type{right:10px}
+#scene:after{content:"";position:absolute;inset:0 auto 0 var(--split);width:2px;background:#fff;pointer-events:none}
+input{display:block;position:absolute;inset:0;margin:0;width:100%;height:100%;appearance:none;background:none;cursor:ew-resize;z-index:2}
+input::-webkit-slider-thumb{appearance:none;width:36px;height:36px;background:radial-gradient(circle,#fff 9%,#182b29 13% 56%,#fff 60%);border-radius:100%;box-shadow:0 1px 5px #0005}
+input::-moz-range-thumb{width:32px;height:32px;border:2px solid #fff;background:#182b29;border-radius:100%}input:focus-visible{outline:3px solid #ffcf80;outline-offset:-4px}
+section{margin:2rem 0 0;padding:1.35rem 0;border-top:1px solid #ffffff25;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+section h2{font-size:1.1rem;letter-spacing:-.02em;margin:0 auto 0 0}section a{font-size:.92rem;background:#25393a;border-color:#58736e;color:#eef6f1}section a:hover{background:#324f4d}
+footer{padding-top:1rem;color:#adc2bd;font-size:.91rem}#scene:has(input[value="0"]) b:first-of-type,#scene:has(input[value="100"]) b:last-of-type{display:none}
+@media(max-width:640px){nav,footer{font-size:.85rem}button{padding:.5rem .75rem}header span{font-size:.68rem}}
+</style>
+<script src="/onroad/jamfor.js" defer></script>
+</head>
+<body><main>
+<header><span>Erik on the Road</span><a href="/onroad/">Öppna spelet →</a></header>
+<h1>Vid Björksjön</h1>
+<p>Dra reglaget över bilden eller använd piltangenterna för att jämföra samma plats före och efter uppdateringen.</p>
+<nav aria-label="Kameravy"><div><button aria-pressed="true" id="outside">Bakom bilen · 16:9</button><button aria-pressed="false" id="inside">Förarvy · 32:9</button></div><p>Varm eftermiddag</p></nav>
+<div id="scene">
+<img id="current" src="/onroad/efter-16.jpg" alt="Varmt solljus över landsvägen vid Björksjön">
+<img id="old" src="/onroad/fore-16.jpg" alt="Samma väg med den tidigare grafiken">
+<b>Före</b><b>Efter</b>
+<input type="range" min="0" max="100" value="42" aria-label="Andel av bilden med tidigare grafik">
+</div>
+<footer><span id="dimensions">960 × 540 pixlar</span><span>Spelbilder utan skärminstrument · Medel med 100 % 3D-upplösning</span></footer>
+<section aria-label="Fullstora bilder">
+<h2>Spelbilder i 5120 × 1440</h2>
+<a href="/onroad/g9-ultra.jpg">Bakom bilen · Ultra ↗</a>
+<a href="/onroad/g9-forare.jpg">Förarvy · Medel i 100 % ↗</a>
+</section>
+</main></body>
+</html>

@@ -6,6 +6,7 @@ draumr
 /cwas/.astro/
 /cwas/dist/
 /cwas/delete/
+.onroad-stage-*/
 apps/artviewer/NGArt Viewer 3/obj/
 __pycache__/
 *.pyc
