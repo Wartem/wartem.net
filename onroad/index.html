@@ -2,8 +2,8 @@
 <html lang="sv"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Erik on the Road</title>
-<meta name="theme-color" content="#122924"><link rel="icon" href="/onroad/icon.svg">  <script type="module" crossorigin src="/onroad/assets/index-DOvDlz5H.js"></script>
-  <link rel="stylesheet" crossorigin href="/onroad/assets/index-BYZ1T6lT.css">
+<meta name="theme-color" content="#122924"><link rel="icon" href="/onroad/icon.svg">  <script type="module" crossorigin src="/onroad/assets/index-Bxn-Xlt2.js"></script>
+  <link rel="stylesheet" crossorigin href="/onroad/assets/index-CmLGFfMW.css">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -22,6 +22,7 @@
   <button class="touchOnly" data-action="pause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></svg></button>
   <button data-action="reset" title="Till närmaste väg (F)" aria-label="Till väg"><svg><use href="#road"/></svg></button>
   <button data-action="camera" title="Byt kamera (C)" aria-label="Byt kamera"><svg><use href="#camera"/></svg></button>
+  <button id="wipe" hidden data-action="wipe" title="Vindrutetorkare (T)" aria-label="Vindrutetorkare"><svg viewBox="0 0 24 24"><path d="M6 19 2 7Q12 1 22 7L18 19Q12 16 6 19ZM12 17 6 9M4 11 9 7"/></svg></button>
   <button data-action="sound" title="Ljud (M)" aria-label="Ljud"><svg><use id="soundIcon" href="#speaker"/></svg></button>
   <button data-action="settings" title="Inställningar (Esc)" aria-label="Inställningar"><svg><use href="#tune"/></svg></button>
  </div>
@@ -62,10 +63,27 @@
  <div id="note" role="status" hidden></div>
 </div>
 <section id="loading"><img src="/onroad/icon.svg" width="80" alt=""><h1>Erik on the Road</h1><p id="status">Förbereder landskapet…</p></section>
+<dialog id="savingChoice" aria-labelledby="savingTitle" aria-describedby="savingInfo">
+ <img src="/onroad/icon.svg" width="56" alt="">
+ <h2 id="savingTitle" tabindex="-1" autofocus>Vill du spara dina framsteg?</h2>
+ <p id="savingInfo">Spelet kan läsa och spara din position, vädret och dina inställningar i den här webbläsaren så att du kan fortsätta där du slutade.</p>
+ <p>Du kan spela lika fritt utan att spara. Då lämnas tidigare sparningar orörda. Bara ditt val sparas då. Du kan ändra det och radera sparade uppgifter under Inställningar → Körning.</p>
+ <form method="dialog">
+  <button value="yes">Spara på enheten</button>
+  <button value="no">Spela utan att spara</button>
+ </form>
+</dialog>
 <dialog id="menu">
  <header><h2>Inställningar</h2><button data-action="settings" id="resume">Kör vidare →</button></header>
  <nav><button data-page="driving">Körning</button><button data-page="wheel">Ratt &amp; pedaler</button><button data-page="video">Bild &amp; ljud</button></nav>
  <div id="driving" class="page">
+  <details id="savingPanel">
+   <summary id="savingStatus">Lokal sparning</summary>
+   <p>Sparningen finns i den här webbläsaren tills du raderar den eller webbläsaren rensar platsdata. Du kan stänga av sparning och behålla det du redan sparat.</p>
+   <button id="toggleSaving"></button>
+   <button id="eraseSave">Radera sparade uppgifter</button>
+   <p role="status" id="savingMessage"></p>
+  </details>
   <h3>Motor</h3><div id="profiles"></div><p>Välj med 1–6, Q och E eller med växelspaken. Varje motor växlar automatiskt.</p>
   <label>Pekstyrning<select id="touchMode"><option value="auto">Automatisk</option><option value="on">På</option><option value="off">Av</option></select></label>
   <p id="touchHelp">Dra ratten åt sidan. Håll Gas och dra uppåt för mer gas eller nedåt för mindre. Håll Broms för att stanna. Tryck på D/R när bilen står still för att byta riktning.</p>
@@ -80,7 +98,13 @@
   <span>Centrera kameran</span><b>V</b><span>Nästa eget bildförval</span><b>B</b><span>Tuta</span><b>H</b>
   <span>Ljud</span><b>M</b><span>Paus</span><b>P</b><span>Inställningar</span><b>Esc</b>
   </div>
-  <button id="home">Till startplatsen vid sjön</button>
+  <button id="home">Till startplatsen</button>
+  <details><summary>Landskap och startplats</summary>
+    <p>Markera vilka landskap du vill köra genom. Välj sedan var du vill börja. Du kan köra vidare till alla markerade områden.</p>
+    <button id="allAreas">Markera alla</button>
+    <div id="areas"></div>
+    <p id="areaHelp" aria-live="polite"></p>
+  </details>
  </div>
  <div id="wheel" class="page" hidden>
   <div id="diagnostic"></div><div id="devices"></div>
@@ -105,13 +129,14 @@
   <p id="gpuInfo"></p><p id="gpuAdvice" hidden>Webbläsaren använder mjukvarugrafik. Kontrollera grafikacceleration och starta om hela webbläsaren.</p>
   <details><summary>Avancerad grafik</summary><div id="advancedPicture"></div></details>
   <details><summary>Kamera och instrument</summary>
-  <p>Dra i spelbilden med ett finger eller vänster musknapp. Dubbeltryck eller tryck V för att centrera kameran.</p>
+  <p>Dra i spelbilden med ett finger eller vänster musknapp. Zooma med scrollhjulet, + och − eller två fingrar. Dubbeltryck eller tryck V för att centrera och återställa zoom.</p>
   <div id="cameraOptions"></div>
   <label>Automatisk centrering<select id="cameraReturn"><option value="moving">Vid körning</option><option value="never">Aldrig</option></select></label>
   <p>När bilen står stilla behåller kameran alltid din vinkel. Vid körning kan den återgå mjukt när du släpper.</p>
   <button data-action="center">Centrera kameran</button>
   <div id="uiControls"></div>
   <div id="displayOptions"></div></details>
+  <h3>Väder</h3><div id="weatherOptions"></div><p id="weatherNow"></p>
   <h3>Ljud</h3><div id="audioOptions"></div>
   <p id="engineState"></p>
  </div>
