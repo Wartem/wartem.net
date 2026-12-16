@@ -3,7 +3,7 @@ class AudioController {
         this.flipSound = new Audio('Assets/Audio/flip.wav');
         this.matchSound = new Audio('Assets/Audio/match.wav');
         this.successSound = new Audio('Assets/Audio/success.wav');
-        this.gameOverSound = new Audio('Assets/Audio/gameOver.wav');
+        
     }
 
     flip() {

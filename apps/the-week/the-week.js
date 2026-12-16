@@ -60,7 +60,7 @@ $(function(){
             $voicelist.append($option);
           });
   
-          $voicelist.material_select();
+          if ($voicelist.material_select) $voicelist.material_select();
         }
       }
   
@@ -81,7 +81,7 @@ $(function(){
         
       }) */
     } else {
-      $('#modal1').openModal();
+      if ($.fn.openModal) $('#modal1').openModal();
     }
   });
 

@@ -50,7 +50,7 @@ header {
   display: inline-block; /* Ensure it takes the set dimensions */
 
   /* Image properties: Replace 'path/to/your/logo.svg' with the actual path */
-  background-image: url(/images/wartem_logo.png); 
+  background-image: url(/wartem_2027_transparent.png); 
   background-size: contain; /* Ensures the logo fits within the 40x40 box */
   background-repeat: no-repeat;
   background-position: center;

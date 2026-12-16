@@ -1,339 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Wartem | Portfolio</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Wartem portfolio and project hub" />
-    <meta name="keywords" content="Wartem, portfolio, Python, GTA mods, Unity" />
-    <meta name="author" content="Wartem" />
-    <link rel="icon" type="image/png" href="/images/wartem_logo.png?v=20251212">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/header.css" />
-    <link rel="stylesheet" href="css/footer.css" />
-    <link rel="stylesheet" href="css/home.css" />
-  </head>
+<!doctype html>
+<html lang="en" data-look="panorama">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131b1c">
+  <meta name="description" content="Explore Wartem’s games, GTA V mods, weather tools and Raspberry Pi projects.">
+  <title>Wartem — Developer portfolio</title>
+  <link rel="icon" type="image/png" href="/wartem_2027_transparent.png">
+  <link rel="stylesheet" href="/design.css">
+  <script type="module" src="/portfolio.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4h4.4v16H5.5zm8.6 0h4.4v16h-4.4z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M2 6h4m5 0h11M2 18h11m5 0h4"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="18" r="2.5"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M5 6.5h2.5L9 4h6l1.5 2.5H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7A11.55 11.55 0 0 0 8.36 23.2c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.28-5.29-5.72 0-1.26.46-2.3 1.2-3.1-.12-.29-.52-1.48.11-3.07 0 0 .98-.31 3.19 1.18a11.07 11.07 0 0 1 5.81 0c2.21-1.49 3.18-1.18 3.18-1.18.64 1.59.24 2.78.12 3.07.74.8 1.19 1.84 1.19 3.1 0 4.45-2.72 5.42-5.31 5.71.42.36.79 1.07.79 2.16v3.18c0 .31.2.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></symbol>
+    <symbol id="gamepad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 2 5 10 1 6-3 5-6 1H8c-3 4-7 5-6-1C3 7 4 5 7 5Zm-2 6h5M7.5 8.5v5M15 12h.2M18 10h.2"/></symbol>
+    <symbol id="sign-arrow" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M1 13h19l-7-7 4-4 14 14-14 14-4-4 7-7H1Z"/></symbol>
+  </svg>
 
-  <body>
-    <div class="page-shell">
-      <header>
-        <div id="header"></div>
-      </header>
+  <div id="landscape" aria-hidden="true">
+    <canvas></canvas>
+    <div class="tint"></div>
+  </div>
+  <div class="paper"></div>
+  <header>
+    <a class="brand" href="#" data-page="home" aria-label="Wartem home">
+      <img src="/wartem_2027_transparent.png" width="48" height="48" alt="">Wartem
+    </a>
+    <nav class="sections" aria-label="Portfolio">
+      <a href="#projects" data-page="projects">Projects</a>
+      <a href="#about" data-page="about">About</a>
+      <a href="#blog" data-page="blog">Blog</a>
+    </nav>
+    <a class="github" target="_blank" rel="noopener" href="https://github.com/Wartem"><svg><use href="#github"/></svg>GitHub<svg><use href="#out"/></svg></a>
+    <a class="mobile-menu" href="#menu" aria-label="Open menu" data-page="menu"><svg><use href="#menu"/></svg></a>
+    <a class="play-sign" target="_blank" rel="noopener" href="/onroad/"><svg><use href="#gamepad"/></svg>Play game</a>
+  </header>
 
-      <main> 
-        <section class="hero">
-          <div class="hero-main">
-            <span class="eyebrow">Wartem</span>
-            <h1>Developing systems and finding solutions to problems is what I'm passionate about.</h1>
-            <p>
-              Programming is a tool to achieve my goals. Being proficient in various development environments allows me to
-              quickly implement my ideas. The current focus is to excel in Python, particularly Flask for web development,
-              Pandas and Matplotlib for data analysis and visualization, web scraping techniques, and utilizing the OpenAI API.
-            </p>
-            <div class="hero-actions">
-              <a class="button" href="/pages/about.html">Learn more about me</a>
-              <a class="button secondary" href="https://github.com/Wartem" target="_blank" rel="noopener">My GitHub</a>
-            </div>
-            <div class="hero-stat-grid">
-                <div class="card stat">
-                  <strong>200k+</strong>
-                  <p>
-                    Downloads in total on my official GTAV-mods page
-                    (<a href="https://www.gta5-mods.com/users/R3QQ" target="_blank" rel="noopener"
-                      >gta5-mods.com/users/R3QQ</a
-                    >).
-                  </p>
-                </div>
-                <div class="card stat">
-                  <strong>Python focus</strong>
-                  <p>Flask for web development, Pandas and Matplotlib for data analysis and visualization, and OpenAI API work.</p>
-                </div>
-                <div class="card stat">
-                  <strong>Unity</strong>
-                  <p>Ball game in 3D and an image viewer in 2D. Developed for Windows and tested in WebGL.</p>
-                </div>
-              </div>
-          </div>
-          <div class="hero-aside">
-            <a class="weather-hero-link" href="/apps/weather" aria-label="Open WartemWeather app">
-              <div class="weather-hero-overlay">
-                <div>
-                  <p class="weather-hero-label">Live dashboard</p>
-                  <p class="weather-hero-title">WartemWeather</p>
-                  <p class="weather-hero-desc">Hyper-local weather with multi-model graphs.</p>
-                </div>
-                <span class="weather-hero-cta">Open app -></span>
-              </div>
-            </a>
-            <div class="hero-card-grid">
-              <div class="card">
-                <div class="badge">
-                  <span>🧊</span>
-                  <span>GTAV scripts</span>
-                </div>
-                <h3 style="color: #eaf5ff; margin: 0.6rem 0 0.35rem;">Community downloads</h3>
-                <p style="margin: 0;">Over 200,000 downloads in total on my official page.</p>
-              </div>
-              <div class="card">
-                <div class="badge">
-                  <span>💻</span>
-                  <span>Python focus</span>
-                </div>
-                <h3 style="color: #eaf5ff; margin: 0.6rem 0 0.35rem;">Programming</h3>
-                <p style="margin: 0;">Programming is a tool to achieve my goals and quickly implement my ideas.</p>
-              </div>
-              <div class="card">
-                <div class="badge">
-                  <span>🎮</span>
-                  <span>Unity</span>
-                </div>
-                <h3 style="color: #eaf5ff; margin: 0.6rem 0 0.35rem;">Ball game and viewer</h3>
-                <p style="margin: 0;">Ball game in 3D and an image viewer in 2D, with a WebGL port that is half-working.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+  <main>
+    <section class="intro">
+      <h1>Hi, I’m<br>Wartem<span>.</span></h1>
+      <p>I build games, Python tools and<br>mods for GTA V.</p>
+      <div class="actions">
+        <a class="primary" data-page="projects" href="#projects">View projects <svg><use href="#arrow"/></svg></a>
+        <a class="play-link" target="_blank" rel="noopener" href="/onroad/"><i><svg><use href="#play"/></svg></i>Play the game</a>
+      </div>
+    </section>
 
-        <section class="info-section">
-          <div class="section-header">
-            <h2 class="section-title">Python development and GitHub</h2>
-            <span class="badge">
-              <span>💻</span>
-              Learning in public
-            </span>
-          </div>
-          <div class="info-grid">
-            <div class="card info-card">
-              <p>
-                Welcome to my portfolio! I'm passionate about Python development and continuously
-                expanding my skills. Check out the About page for more info or my latest Python
-                projects on GitHub.
-              </p>
-              <div class="hero-actions">
-                <a class="button" href="/pages/about.html">About page</a>
-                <a
-                  class="button secondary"
-                  href="https://github.com/Wartem"
-                  target="_blank"
-                  rel="noopener"
-                  >My GitHub</a
-                >
-              </div>
-            </div>
-            <div class="card info-card links-card">
-              <div class="link-grid">
-                <a class="links" href="https://www.gta5-mods.com/users/R3QQ" target="_blank">
-                  <img src="images/5Mods.jpg" alt="Main mod page with my modifications." />
-                </a>
-                <a class="links" href="https://sites.google.com/view/r3qq" target="_blank">
-                  <img
-                    src="images/R3QQ2015ProfileImage.jpg"
-                    alt="Site with extended descriptions for Family-Friendly Free-Roaming"
-                  />
-                </a>
-                <a class="links" href="https://discord.gg/g532sDT" target="_blank">
-                  <img src="images/discord_icon.png" alt="Mod support" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+    <section class="magazine" aria-labelledby="mag-title">
+      <div class="index-lead"><span>Portfolio</span><span class="star" aria-hidden="true">✳</span></div>
+      <h1 id="mag-title">Selected <em>work</em></h1>
+      <div id="index-list" class="work-list"></div>
+      <div class="contact"></div>
+    </section>
 
-        <section class="pillars">
-          <div class="section-header">
-            <h2 class="section-title">What I build</h2>
-            <span class="badge">
-              <span>🔁</span>
-              Previous projects overview
-            </span>
-          </div>
-          <div class="pillar-grid">
-            <div class="card pillar">
-              <div class="badge">
-                <span>🧱</span>
-                Python
-              </div>
-              <h3>Python development</h3>
-              <p>
-                The current focus is to excel in Python, particularly Flask for web development, Pandas and Matplotlib for data analysis and visualization, web scraping techniques, and utilizing the OpenAI API.
-              </p>
-            </div>
-            <div class="card pillar">
-              <div class="badge">
-                <span>🛠️</span>
-                Modding
-              </div>
-              <h3>GTAV modifications</h3>
-              <p>
-                Check out my work in the GTAV modding scene. More information in the navigation above.
-              </p>
-            </div>
-            <div class="card pillar">
-              <div class="badge">
-                <span>🎨</span>
-                Unity
-              </div>
-              <h3>Interactive viewers</h3>
-              <p>
-                Art viewers and physics-based demos tuned for smooth controls, with WebGL previews when possible.
-              </p>
-            </div>
-            <div class="card pillar">
-              <div class="badge">
-                <span>🌐</span>
-                Support
-              </div>
-              <h3>Discord help</h3>
-              <p>
-                I provide support via Discord, helping users—especially parents—who may not always know how to install mods.
-              </p>
-            </div>
-          </div>
-        </section>
+    <section class="signs">
+      <h1><img src="/wartem_2027_transparent.png" width="48" height="48" alt="">Wartem</h1>
+      <nav aria-label="Destinations">
+        <a data-page="projects" href="#projects"><svg><use href="#sign-arrow"/></svg>Projects</a>
+        <a data-page="about" href="#about"><svg><use href="#sign-arrow"/></svg>About</a>
+        <a data-page="blog" href="#blog">Blog<svg><use href="#sign-arrow"/></svg></a>
+      </nav>
+    </section>
+  </main>
 
-        <section class="mods">
-          <div class="section-header">
-            <h2 class="section-title">GTAV mod highlights</h2>
-            <span class="badge">
-              <span>🎮</span>
-              Community favorites
-            </span>
-          </div>
-          <div class="mods-grid">
-            <a
-              class="card mod-card"
-              href="https://www.gta5-mods.com/scripts/vehicle-remote-central-locking"
-              target="_blank"
-              rel="noopener"
-            >
-              <img
-                src="https://img.gta5-mods.com/q95/images/vehicle-remote-central-locking/577313-Vehicle%20Remote%20Central%20Locking.png"
-                alt="Vehicle Remote Central Locking"
-              />
-              <div class="mod-content">
-                <h3>Vehicle Remote Central Locking</h3>
-                <p>
-                  Lock and unlock vehicles from inside or outside the car with faster, smoother
-                  control.
-                </p>
-              </div>
-            </a>
-
-            <a
-              class="card mod-card"
-              href="https://www.gta5-mods.com/scripts/spawn-where-you-died"
-              target="_blank"
-              rel="noopener"
-            >
-              <img
-                src="https://img.gta5-mods.com/q95/images/spawn-where-you-died/a673ed-Respawn%20Alternatives%20Logo.jpg"
-                alt="Respawn Alternatives"
-              />
-              <div class="mod-content">
-                <h3>Respawn Alternatives</h3>
-                <p>
-                  A respawn overhaul with quicker spawns plus teleportation and quality-of-life
-                  features.
-                </p>
-              </div>
-            </a>
-
-            <a
-              class="card mod-card"
-              href="https://www.gta5-mods.com/scripts/family-friendly-free-roaming"
-              target="_blank"
-              rel="noopener"
-            >
-              <img
-                src="https://img.gta5-mods.com/q95/images/family-friendly-free-roaming/68a11a-FFFR_menu.jpg"
-                alt="Family-Friendly Free-Roaming"
-              />
-              <div class="mod-content">
-                <h3>Family-Friendly Free-Roaming</h3>
-                <p>
-                  A smoother roaming experience with fewer interruptions and no violence.
-                </p>
-              </div>
-            </a>
-          </div>
-        </section>
-
-        <section>
-          <div class="section-header">
-            <h2 class="section-title">Featured work</h2>
-            <span class="badge">Highlights</span>
-          </div>
-          <div class="projects">
-            <a class="project-card" href="https://www.gta5-mods.com/scripts/family-friendly-free-roaming" target="_blank" rel="noopener">
-              <img src="images/5Mods.jpg" alt="Family-Friendly Free-Roaming" />
-              <div class="project-content">
-                <span class="badge">GTA V Mod</span>
-                <h3 class="project-title">Family-Friendly Free-Roaming</h3>
-                <p class="project-desc">Safer roaming experience with tailored behaviors and custom features.</p>
-              </div>
-            </a>
-            <a class="project-card" href="https://github.com/Wartem/OpenArt" target="_blank" rel="noopener">
-              <img src="images/NGArt Viewer 2022.jpg" alt="OpenArt" />
-              <div class="project-content">
-                <span class="badge">Python</span>
-                <h3 class="project-title">OpenArt Data Tools</h3>
-                <p class="project-desc">Preparing open art data for dashboards, viewers, and curious exploration.</p>
-              </div>
-            </a>
-            <a class="project-card" href="/pages/unitywebgl.html">
-              <img src="images/rollaball2.jpg" alt="Unity WebGL demo" />
-              <div class="project-content">
-                <span class="badge">Unity</span>
-                <h3 class="project-title">WebGL Playground</h3>
-                <p class="project-desc">Physics-driven ball game prototype with smooth camera controls.</p>
-              </div>
-            </a>
-            <a class="project-card" href="/onroad/">
-              <div class="project-content">
-                <span class="badge">Web game</span>
-                <h3 class="project-title">Erik on the Road</h3>
-                <p class="project-desc">Free driving through a Swedish summer landscape.</p>
-              </div>
-            </a>
-            <a class="project-card" href="https://github.com/Wartem/WartemProjectHub" target="_blank" rel="noopener">
-              <img src="images/code_from_project_hub.png" alt="Project hub" />
-              <div class="project-content">
-                <span class="badge">Project Hub</span>
-                <h3 class="project-title">Python ProjectHub</h3>
-                <p class="project-desc">Modular launcher that unifies experiments and demos in one place.</p>
-              </div>
-            </a>
-          </div>
-        </section>
-
-        <section class="cta"> 
-          <h2>Want to dive deeper?</h2>
-          <p>
-            Browse the blog, peek at the GitHub repos, or drop into Discord if you want to collaborate, test builds, or just say hi.
-          </p>
-          <div class="hero-actions" style="justify-content: center;">
-            <a class="button" href="/pages/blog.html">Read the blog</a>
-            <a class="button secondary" href="https://discord.gg/g532sDT" target="_blank" rel="noopener">Join the Discord</a>
-          </div>
-        </section>
-      </main>
-
-      <footer>
-        <div id="footer"></div>
-      </footer>
+  <footer>
+    <div class="player">
+      <button id="motion" class="circle" aria-label="Pause drive" title="Pause drive"><svg><use href="#pause"/></svg></button>
+      <div class="track">
+        <a href="/onroad/" target="_blank" rel="noopener">Erik on the Road <svg><use href="#out"/></svg></a>
+        <div class="telemetry"><svg><use href="#pin"/></svg><span id="place">Björksjön</span><span id="speed">Loading…</span></div>
+      </div>
     </div>
-
-    <script src="scripts/jquery-3.3.1.js"></script>
-    <script>
-      $(function () {
-        $("#header").load("/includes/include_header.html #header-content > *");
-        $("#footer").load("/includes/include_footer.html #footer-content > *");
-      });
-    </script>
-  </body>
+    <nav class="choices" aria-label="Välj design" lang="sv">
+      <a href="#panorama" data-look="panorama" aria-label="1. Panorama" title="1 · Panorama">01</a>
+      <a href="#magasin" data-look="magasin" aria-label="2. Magasin" title="2 · Magasin">02</a>
+      <a href="#vagvisare" data-look="vagvisare" aria-label="3. Vägvisare" title="3 · Vägvisare">03</a>
+    </nav>
+    <div class="tools">
+      <button class="circle" id="adjust-drive" aria-label="Drive settings" title="Drive settings" aria-controls="drive-options" aria-expanded="false"><svg><use href="#adjust"/></svg></button>
+      <button class="circle" id="view" aria-label="Change camera" title="Change camera"><svg><use href="#camera"/></svg></button>
+      <button class="circle" id="focus" aria-label="Hide portfolio" title="Hide portfolio"><svg><use href="#expand"/></svg></button>
+    </div>
+  </footer>
+  <section id="drive-options" aria-label="Drive settings" hidden>
+    <div><h2>Drive settings</h2><button id="options-close" aria-label="Close settings"><svg><use href="#close"/></svg></button></div>
+    <label>Weather<select id="weather">
+      <option value="auto">Dynamic</option><option value="clear">Clear</option><option value="broken">Partly cloudy</option>
+      <option value="cloud">Overcast</option><option value="fog">Fog</option><option value="drizzle">Drizzle</option>
+      <option value="rain">Rain</option><option value="heavy">Heavy rain</option><option value="storm">Storm</option>
+      <option value="snow">Snow</option><option value="blizzard">Blizzard</option><option value="after">After rain</option>
+    </select></label>
+    <label>Landscape<select id="landscape-mode">
+      <option value="tour">Tour · every 45 s</option><option value="road" selected>Continuous road</option>
+      <option value="country">Countryside</option><option value="woods">Forest</option>
+      <option value="pass">Mountain pass</option><option value="fjord">Fjords</option><option value="coast">Rocky coast</option>
+      <option value="isles">Archipelago</option><option value="marsh">Marshland</option><option value="snow">Winter</option>
+      <option value="tundra">Tundra</option><option value="canyon">Red canyon</option><option value="desert">Desert</option>
+    </select></label>
+    <label>Graphics<select id="quality">
+      <option value="auto">Automatic</option><option value="light">Light</option><option value="mobile">Mobile</option>
+      <option value="balanced">Balanced</option><option value="high">High</option><option value="ultra">Ultra</option>
+    </select></label>
+    <div class="readout"><span id="conditions">Loading…</span><span id="metrics"></span></div>
+    <div><button id="defaults">Reset settings</button><button id="next-area">Next stop <svg><use href="#arrow"/></svg></button></div>
+  </section>
+  <div class="notice" role="status"></div>
+  <dialog aria-labelledby="panel-title">
+    <div class="panel-top">
+      <a href="#" data-page="home" class="brand"><img src="/wartem_2027_transparent.png" width="48" height="48" alt="">Wartem</a>
+      <button id="panel-motion" class="circle" aria-label="Pause drive"><svg><use href="#pause"/></svg></button>
+      <button id="dismiss" class="circle" aria-label="Close"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
 </html>
