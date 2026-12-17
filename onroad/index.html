@@ -2,8 +2,8 @@
 <html lang="sv"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Erik on the Road</title>
-<meta name="theme-color" content="#122924"><link rel="icon" href="/onroad/icon.svg">  <script type="module" crossorigin src="/onroad/assets/index-Bxn-Xlt2.js"></script>
-  <link rel="stylesheet" crossorigin href="/onroad/assets/index-CmLGFfMW.css">
+<meta name="theme-color" content="#122924"><link rel="icon" href="/onroad/icon.svg">  <script type="module" crossorigin src="/onroad/assets/index-B6oHb5ua.js"></script>
+  <link rel="stylesheet" crossorigin href="/onroad/assets/index-YH2mEAzC.css">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -92,7 +92,7 @@
   <p id="brakeHelp">Stanna, släpp bromsen och tryck igen för att backa. Släpp för att stanna. Mellanslag bromsar alltid.</p>
   <h3>Tangentbord</h3>
   <div class="keys">
-  <span>Gas och broms</span><b>W S &nbsp; ↑ ↓</b><span>Styr</span><b>A D &nbsp; ← →</b>
+  <span>Växla gasrespons</span><b>G</b><span>Gas och broms</span><b>W S &nbsp; ↑ ↓</b><span>Styr</span><b>A D &nbsp; ← →</b>
   <span>Broms</span><b>Mellanslag</b><span>Backa / framåt vid stopp</span><b>R</b>
   <span>Till närmaste väg</span><b>F</b><span>Kamera</span><b>C</b>
   <span>Centrera kameran</span><b>V</b><span>Nästa eget bildförval</span><b>B</b><span>Tuta</span><b>H</b>
@@ -121,12 +121,23 @@
   <p id="changing" role="status" hidden>Byter grafikstil…</p>
   <label id="quickRow" hidden>Bildförval<select id="quickLook"></select></label>
   <button id="adjust">Justera bilden <span>Ljusstyrka, kontrast, färg och skärpa</span></button>
-  <label>Grafikprofil<select id="quality"></select></label>
-  <div id="basicPicture"></div><p id="actualSize"></p>
+  <label>Grafikstyrning<select id="director">
+   <option value="adaptive">Automatisk grafik</option><option value="scale">Automatisk upplösning</option><option value="manual">Manuell</option>
+  </select></label>
+  <label id="capRow">Högsta automatiska grafiknivå<select id="cap"></select></label>
+  <label id="manualRow">Grafikprofil<select id="quality"></select></label>
+  <div id="basicPicture"></div>
+  <section id="performance">
+    <strong id="activeTier"></strong><p id="actualSize"></p>
+    <p id="modeReason"></p>
+    <p id="gpuInfo"></p><p id="gpuAdvice" hidden>Webbläsaren använder mjukvarugrafik. Kontrollera grafikacceleration och starta om hela webbläsaren.</p>
+    <button id="reviewGraphics">Utvärdera grafiken igen</button>
+    <button id="lockGraphics">Lås aktuell grafik</button>
+    <button id="runBench">Grafiktest</button>
+  </section>
   <label>Prestandaläge<select id="renderMode">
    <option value="auto">Automatiskt</option><option value="light">Lätt</option><option value="full">Följ grafikprofil</option>
   </select></label>
-  <p id="gpuInfo"></p><p id="gpuAdvice" hidden>Webbläsaren använder mjukvarugrafik. Kontrollera grafikacceleration och starta om hela webbläsaren.</p>
   <details><summary>Avancerad grafik</summary><div id="advancedPicture"></div></details>
   <details><summary>Kamera och instrument</summary>
   <p>Dra i spelbilden med ett finger eller vänster musknapp. Zooma med scrollhjulet, + och − eller två fingrar. Dubbeltryck eller tryck V för att centrera och återställa zoom.</p>
